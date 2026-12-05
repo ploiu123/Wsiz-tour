@@ -6,7 +6,9 @@ Wklej całość poniżej do nowej rozmowy z Claude. Na dole jest dziennik postę
 
 ## Kim jestem i co robimy
 
-Robię grę **WSiZ Tour** jako pracę inżynierską. To gra planszowa 3D w przeglądarce, w stylu Business Tour i Monopoly, osadzona na mojej uczelni: Wyższa Szkoła Informatyki i Zarządzania w Bielsku-Białej. Gra trafi na serwer uczelni i nie jest komercyjna. Pracujemy etapami, razem z moim opiekunem projektu.
+Robię grę **WSiZ Tour** jako pracę inżynierską. To gra planszowa 3D w przeglądarce, w stylu Business Tour i Monopoly, osadzona na mojej uczelni: Wyższa Szkoła Informatyki i Zarządzania w Bielsku-Białej. Gra trafi na serwer uczelni i nie jest komercyjna. Pracujemy etapami, razem z promotorem (dr n. t. Monika Marecka, prof. WSIZ).
+
+**Temat pracy:** „Przeglądarkowa gra planszowa 3D osadzona w realiach uczelni” (kierunek Informatyka, specjalność Systemy Informatyczne, specjalizacja Web Dev). Temat, dwie tezy, cel i 6 elementów dzieła są stałe: ich dokładne brzmienie jest w `docs/zalozenia.md` (sekcja „Otwarte sprawy”, karta tematu, „Stan aktualny”). Nie zmieniaj ich bez mojej prośby.
 
 **Odpowiadaj po polsku, prosto i konkretnie.** Nie znam się na programowaniu na poziomie eksperta, więc tłumacz krótko, co zrobiłeś i co mam kliknąć.
 
@@ -38,10 +40,14 @@ Robię grę **WSiZ Tour** jako pracę inżynierską. To gra planszowa 3D w przeg
 5. Po każdej mojej decyzji zaktualizuj `docs/zalozenia.md`. Po każdym etapie dopisz wpis do dziennika w tym pliku.
 6. Logo uczelni: przed publicznym wydaniem gry potrzebna jest zgoda uczelni. Pytania przygotują wykładowcy.
 7. **Interpunkcja:** kropka tylko na końcu pełnego zdania. Po pojedynczych słowach, hasłach i nazwach nie ma kropek.
+8. **Praca dyplomowa:** moja specjalizacja to Web Dev, więc warstwa graficzna 3D nie jest elementem dzieła. W karcie tematu, prezentacji i sprawozdaniach Three.js to tylko gotowa biblioteka, która wyświetla planszę.
+9. **Repozytorium jest publiczne:** bez danych osobowych (karta tematu, sprawozdania, nr albumu, oceny), sekretów i muzyki z Uppbeat. Klucz aplikacji uczelni tylko w `.env` na serwerze. Nie proś mnie o hasła ani klucze.
+10. **Wdrożenie na serwer jest wstrzymane** (przygotowane 20.11.2026: `scripts/wdrozenie.sh`, `.github/workflows/wdrozenie.yml`, `ecosystem.config.cjs`, nieaktywne bez zmiennej `DEPLOY_HOST`; brakuje instrukcji `docs/github-wdrozenie.md`). Nie wracaj do niego, dopóki sam nie poproszę.
+11. Pracuj etapami bez czekania na mnie przy każdym kroku. Po każdym etapie: `npm run check`, `npm run e2e`, sprawdzenie w przeglądarce i konsoli, commit i push na `main`, bez nazwy modelu AI w opisie commita.
 
-## Obecne zadanie
+## Obecne zadanie (stan na 5.12.2026)
 
-Pierwsza pełna wersja rozgrywki jest gotowa (13.10.2026). Opis i wszystkie przyjęte ustawienia są w `docs/zalozenia.md`, w sekcjach „Baza pytań” i „Rozgrywka: co działa i jakie ustawienia przyjęliśmy”. Zanim zaczniesz coś nowego, zapytaj mnie, czy mam poprawki do rozgrywki i czy potwierdzam ustawienia tymczasowe.
+Gra ma pełną rozgrywkę, tryb online z serwerem gry, boty, pytania i oprawę (opis w `docs/zalozenia.md`). Teraz najważniejsze są dokumenty do pracy dyplomowej: karta tematu, prezentacja na seminarium i sprawozdanie 6.1 są gotowe (pliki u mnie, opis w `docs/zalozenia.md`). Następne jest sprawozdanie 6.2 „Projekt SI”. Ustawienia tymczasowe rozgrywki (ekonomia, zasady wygranej) dalej czekają na moje potwierdzenie, więc ich nie zmieniaj bez pytania.
 
 Realizujemy plan z `docs/plan-techniczny.md`. Etapy 1 (Vite), 2 (silnik gry w `src/core`) i 3 (serwer gry i tryb online) są zrobione, etapy 4 (renderer WebGPU, jakość grafiki, pokój ze stołem), 6 (fizyka kości) i 7 (efekty, kamera) też; etap 5 (modele GLB, tekstury KTX2) jest w trakcie, potem 8 (interfejs 4K i ekonomia z filmu wzorcowego) i 9 (wdrożenie). Zasady gry są w `src/core/engine.ts` i `src/core/rules.ts`; `src/legacy/game.js` odtwarza zdarzenia silnika (blok „Odtwarzanie zdarzeń silnika”). Najważniejsze miejsca:
 - ustawienia: `ECON`, `GROUP_PRICE`, `RENT_MULT`, `BUILD_MULT`, `BOT` (w `src/data/economy.ts`), `DICE_SOUND_FILE` (w `src/legacy/game.js`),
@@ -53,10 +59,12 @@ Po końcu gry silnik przerywa turę wyjątkiem `STOP`. Symulacja wielu gier bot�
 
 ## Następne kroki (propozycja)
 
-1. Moje poprawki do rozgrywki i potwierdzenie ekonomii (ceny, czynsze, START, waluta).
-2. Grafika planszy w stylu animowanym z liniami rysunkowymi (kontury jak w kreskówce).
-3. Logowanie przez wirtualny dziekanat na serwerze gry (gdy dział IT poda standard logowania).
+1. Sprawozdanie 6.2 „Projekt SI” (wymagania w `docs/zalozenia.md`), potem 7.1 i 7.2.
+2. Wersja fizyczna gry (robię ją sam): plansza, figurki do druku 3D, karty, akty, banknoty, kości, instrukcja, pudełko.
+3. Moje poprawki do rozgrywki i potwierdzenie ekonomii (ceny, czynsze, START, waluta), po filmie z grą wzorcową.
 4. Prawdziwe pytania od wykładowców w `pytania/pytania.xlsx`.
+5. Logowanie przez wirtualny dziekanat na serwerze gry (gdy dział IT poda standard logowania).
+6. Wdrożenie na serwer uczelni (tylko na moją prośbę) i zgoda uczelni na logo.
 
 ## Pytania, na które czekam od autora (nie zgaduj, zapytaj)
 
@@ -70,7 +78,7 @@ Po końcu gry silnik przerywa turę wyjątkiem `STOP`. Symulacja wielu gier bot�
 ## Później
 
 - **Grafika planszy:** dopracowany styl animowany z liniami rysunkowymi (kontury jak w kreskówce). Teraz wygląda jak gra sprzed kilkunastu lat.
-- Karta tematu pracy inżynierskiej: wypełniona 27.10.2026, opis w `docs/zalozenia.md`. Efekty uczenia się od autora wpisane 5.11.2026 (K_W22, K_W21, K_U24, K_U07, K_K06, K_K05). 14.11.2026: w dziele (punkt 3) mechanika gry bez designu i wersja fizyczna gry (plansza, figurki pionków i budynków do druku 3D, karty, akty, banknoty, kości, instrukcja, pudełko); w punkcie 6 samo miejsce wdrożenia. W bibliografii (punkt 1) pięć prac dyplomowych WSIZ z lat 2023–2026 z listy dyplomów od autora. W punkcie 7 trzy przedmioty z planu studiów (najwyżej 3, decyzja autora). Wersja główna karty to plik autora: zmiany nanosić w nim, nie generować od nowa.
+- Karta tematu pracy inżynierskiej: aktualna wersja z 26.11.2026, pełny opis i historia w `docs/zalozenia.md`. Wersja główna karty to plik autora: zmiany nanosić w nim, nie generować od nowa.
 - Pluginy i skille do Claude, które znalazłem.
 
 ---
@@ -115,4 +123,8 @@ Po końcu gry silnik przerywa turę wyjątkiem `STOP`. Symulacja wielu gier bot�
 - **15.10.2026, Etap 5 planu AAA (nowe funkcje):** wykres majątku po grze, 10 osiągnięć w profilu, emotki w grze online, samouczek z podpowiedziami przy pierwszych grach, tryb zdjęć ze zdjęciem 4K, licznik klatek, GitHub Actions. Ekonomia z filmu wzorcowego czeka na film MP4 od autora.
 - **15.10.2026, Etap 4 planu AAA (dźwięk i prezentacja):** nowa muzyka prezentacji skomponowana w kodzie (d-moll, smyczki, taiko, blachy, chór), utwór Alex-Productions do wyboru, stuk kości zależny od powierzchni, nowe dźwięki monet, kart i budowy, tło dźwiękowe makiety i pokoju, sceny „Woda” i „Online” w prezentacji, nowe zrzuty na stronie-wizytówce i nowy film.
 - **15.10.2026, Etap 3 planu AAA (światło):** ustawienie „Pora dnia” (Jak teraz, Dzień, Zachód słońca, Noc): niebo, słońce z długimi cieniami na zachodzie, gwiazdy i księżyc nocą, świecące okna i latarnie, ciepła lampa nad planszą po zmroku, woda dopasowana do światła, korekcja kolorów z tablicy LUT liczonej w kodzie. Promienie słońca, SSR, TRAA, SSGI i niebo fizyczne pominięte (powody w `docs/plan-techniczny.md`).
+- **20.11.2026, wdrożenie (wstrzymane):** przygotowane automatyczne wdrożenie po zielonych testach (rsync przez SSH, PM2), nieaktywne bez zmiennej `DEPLOY_HOST`. Autor przerwał test słowem „STOP”, czeka na jego prośbę.
+- **24.11.2026, karta tematu od nowa:** nowy temat „Przeglądarkowa gra planszowa 3D osadzona w realiach uczelni”, dwie tezy autora, struktura jak w przykładowej karcie z wydziału, krótka bibliografia (3 prace WSIZ, 3 książki, 5 stron).
+- **26.11.2026, dokumenty do pracy:** karta tematu poprawiona (wersja fizyczna w celu, bez warstwy graficznej w dziele, szablon pytań dla wykładowców, nauka w uczelniach i technikach), prezentacja na seminarium (7 slajdów, styl Apple / Linear, ikony Phosphor, Arial, bez zdjęć z gry), sprawozdanie 6.1 „Specyfikacja SI” (13 stron). Pliki u autora, opis w `docs/zalozenia.md`.
+- **5.12.2026, podsumowanie i porządki:** podsumowanie całej pracy do przekazania innej AI (plik u autora), w `docs/zalozenia.md` aktualny stan karty tematu jako stałe (temat, tezy, dzieło), a starsze wersje opisane jako historia. Ten plik zaktualizowany (obecne zadanie, następne kroki, zasady). Następny krok: sprawozdanie 6.2 „Projekt SI”.
 
